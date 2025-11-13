@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Parts - Premium Auto Accessories</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --secondary: #1e293b;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --dark: #0f172a;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .navlist {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .navlist a {
+            color: var(--secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navlist a:hover, .navlist a.active {
+            color: var(--primary);
+        }
+
+        .navlist a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .navlist a:hover::after, .navlist a.active::after {
+            width: 100%;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-welcome {
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .auth-btn {
+            padding: 8px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .auth-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: var(--secondary);
+        }
+
+        .logout-btn:hover {
+            background: #374151;
+        }
+
+        /* Hero Section */
+        .home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('./images/car14.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 0 5%;
+        }
+
+        .home-text {
+            max-width: 600px;
+        }
+
+        .home-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .home-text span {
+            color: var(--primary);
+        }
+
+        .home-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 2px 3px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 5%;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .heading span {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .heading h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+
+        .heading p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cars Section */
+        .cars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .cars-container .box {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .cars-container .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .cars-container .box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cars-container .box:hover img {
+            transform: scale(1.1);
+        }
+
+        .cars-container .box h2 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        /* About Section */
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: white;
+            border-radius: var(--radius);
+            padding: 60px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .text {
+            flex: 1;
+        }
+
+        .text span {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .text h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 15px 0;
+            line-height: 1.3;
+        }
+
+        .text p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        /* Parts Section */
+        .parts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .parts-container .box {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        .parts-container .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .parts-container .box img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .parts-container .box h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .parts-container .box span {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .parts-container .box .btn {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .parts-details {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .parts-details:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Blog Section */
+        .blog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-container .box {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .blog-container .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .blog-container .box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-container .box .content {
+            padding: 25px;
+        }
+
+        .blog-container .box span {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .blog-container .box h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin: 10px 0;
+            line-height: 1.4;
+        }
+
+        .blog-container .box p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .blog-btn {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .blog-btn:hover {
+            gap: 10px;
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-box h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-box h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-box a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-box a:hover {
+            color: white;
+        }
+
+        .logo2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .logo2 span {
+            color: var(--primary);
+        }
+
+        .social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social i {
+            font-size: 1.2rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            background: #0f172a;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .navlist {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .home-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .heading h2 {
+                font-size: 2rem;
+            }
+            
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .navlist {
+                gap: 1rem;
+            }
+            
+            .user-section {
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .home-text h1 {
+                font-size: 2rem;
+            }
+            
+            .heading h2 {
+                font-size: 1.8rem;
+            }
+            
+            .navlist {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            section {
+                padding: 60px 5%;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Search & Cart */
+        .search-cart {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 15px 8px 35px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            width: 250px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .cart-icon {
+            position: relative;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            color: var(--primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <a href="" class="logo">Car<span>Parts</span></a>
+            <ul class="navlist">
+                <li><a href="" class="active">Home</a></li>
+                <li><a href="#cars">Cars</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#parts">Parts</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="./profile.html">Profile</a></li>
+            </ul>
+            <div class="search-cart">
+                <div class="search-box">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search parts...">
+                </div>
+                
+            </div>
+           
+        </div>
+    </header>
+    
+    <section class="home" id="home">
+        <div class="home-text fade-in">
+            <h1>Premium Car Accessories <br> <span>Online</span></h1>
+            <p>Discover the finest selection of car parts and accessories for your vehicle. Quality guaranteed with fast delivery.</p>
+            <a href="#parts" class="btn">Shop Now</a>
+        </div>
+    </section>
+    
+    <section class="cars" id="cars">
+        <div class="heading">
+            <span>Our Collection</span>
+            <h2>Premium Car Models</h2>
+            <p>Explore our curated selection of luxury and performance vehicles</p>
+        </div>
+        <div class="cars-container">
+            <div class="box fade-in">
+                <img src="./images/685698.jpg" alt="Lamborghini">
+                <h2>LAMBORGHINI</h2>
+            </div>
+            <div class="box fade-in">
+                <img src="./images/car2.jpg" alt="BMW">
+                <h2>BMW</h2>
+            </div>
+            <div class="box fade-in">
+                <img src="./images/car3.avif" alt="Audi">
+                <h2>AUDI</h2>
+            </div>
+            <div class="box fade-in">
+                <img src="./images/car4.jpg" alt="MG">
+                <h2>MG</h2>
+            </div>
+            <div class="box fade-in">
+                <img src="./images/car5.jpg" alt="Volkswagen">
+                <h2>VOLKSWAGEN</h2>
+            </div>
+            <div class="box fade-in">
+                <img src="./images/car6.jpg" alt="Swift">
+                <h2>SWIFT</h2>
+            </div>
+            <div class="box fade-in">
+                <img src="./images/car7.webp" alt="Mercedes Benz">
+                <h2>MERCEDES BENZ</h2>
+            </div>
+            <div class="box fade-in">
+                <img src="./images/car9.jpg" alt="Dodge">
+                <h2>DODGE</h2>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about" id="about">
+        <div class="about-img fade-in">
+            <img src="./images/car8.png" alt="About Car Parts">
+        </div>
+        <div class="text fade-in">
+            <span>About Us</span>
+            <h2>We Provide The Best Quality Car Parts</h2>
+            <p>With over 15 years of experience in the automotive industry, we are committed to delivering premium quality car parts and accessories. Our team of experts ensures that every product meets the highest standards of performance and durability.</p>
+            <p>We source directly from manufacturers to offer competitive prices without compromising on quality. Customer satisfaction is our top priority.</p>
+            <a href="#parts" class="btn">Explore Products</a>
+        </div>
+    </section>
+    
+    <section class="parts" id="parts">
+        <div class="heading">
+            <span>Our Products</span>
+            <h2>Premium Car Parts</h2>
+            <p>Find the perfect parts to enhance your vehicle's performance and appearance</p>
+        </div>
+        <div class="parts-container">
+            <div class="box fade-in">
+                <img src="./images/carparts8.jpg" alt="Car Grill">
+                <h3>GRILL</h3>
+                <span>₹10,060</span>
+                <a href="order.html" class="btn">Book Now</a>
+                
+            </div>
+            <div class="box fade-in">
+                <img src="./images/carparts9.jpg" alt="Brake System">
+                <h3>BRAKE SYSTEM</h3>
+                <span>₹30,000</span>
+                <a href="./order.html" class="btn">Book Now</a>
+               
+            </div>
+            <div class="box fade-in">
+                <img src="./images/carparts10.jpg" alt="Side Mirror">
+                <h3>SIDE MIRROR</h3>
+                <span>₹6,200</span>
+                <a href="./order.html" class="btn">Book Now</a>
+                
+            </div>
+            <div class="box fade-in">
+                <img src="./images/carparts11.jpg" alt="Car Mat">
+                <h3>CAR MAT</h3>
+                <span>₹1,200</span>
+                <a href="./order.html" class="btn">Book Now</a>
+                
+            </div>
+            <div class="box fade-in">
+                <img src="./images/carparts12.jpg" alt="Alloy Wheels">
+                <h3>ALLOY WHEELS</h3>
+                <span>₹82,000</span>
+                <a href="./order.html" class="btn">Book Now</a>
+                
+            </div>
+            <div class="box fade-in">
+                <img src="./images/carparts3.webp" alt="Car Speaker">
+                <h3>PREMIUM SPEAKER</h3>
+                <span>₹32,000</span>
+                <a href="./order.html" class="btn">Book Now</a>
+                
+            </div>
+            <div class="box fade-in">
+                <img src="./images/carparts13.jpg" alt="Headlights">
+                <h3>LED HEADLIGHTS</h3>
+                <span>₹19,000</span>
+                <a href="./order.html" class="btn">Book Now</a>
+               
+            </div>
+            <div class="box fade-in">
+                <img src="./images/carparts5.jpg" alt="Car Seats">
+                <h3>LEATHER SEATS</h3>
+                <span>₹72,000</span>
+                <a href="./order.html" class="btn">Book Now</a>
+                
+            </div>
+			<div class="box fade-in">
+			                <img src="./images/carparts7.jpg" alt="Car Grill">
+			                <h3>Exhaust</h3>
+			                <span>₹70,060</span>
+			                <a href="order.html" class="btn">Book Now</a>
+			               
+			            </div>
+						<div class="box fade-in">
+						                <img src="./images/carparts4.jpeg" alt="Car Grill">
+						                <h3>Light</h3>
+						                <span>₹10,060</span>
+						                <a href="order.html" class="btn">Book Now</a>
+						               
+						            </div>
+        </div>
+    </section>
+    
+    <section class="blog" id="blog">
+        <div class="heading">
+            <span>Latest Updates</span>
+            <h2>Car Blog & News</h2>
+            <p>Stay updated with the latest trends, tips, and news from the automotive world</p>
+        </div>
+        <div class="blog-container">
+            <div class="box fade-in">
+                <img src="./images/car21.jpg" alt="Car Maintenance">
+                <div class="content">
+                    <span>Feb 17, 2023</span>
+                    <h3>How To Maintain Your Car For Optimal Performance</h3>
+                    <p>Learn essential maintenance tips to keep your vehicle running smoothly and extend its lifespan.</p>
+                    <a href="" class="blog-btn">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+            </div>
+            <div class="box fade-in">
+                <img src="./images/car11.jpg" alt="Car Buying Guide">
+                <div class="content">
+                    <span>Aug 20, 2023</span>
+                    <h3>Top 10 Car Accessories For 2023</h3>
+                    <p>Discover the must-have accessories that will enhance your driving experience this year.</p>
+                    <a href="" class="blog-btn">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+            </div>
+            <div class="box fade-in">
+                <img src="./images/car16.jpeg" alt="Car Technology">
+                <div class="content">
+                    <span>Dec 14, 2023</span>
+                    <h3>Emerging Technologies In The Automotive Industry</h3>
+                    <p>Explore the latest technological advancements that are shaping the future of driving.</p>
+                    <a href="" class="blog-btn">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+				
+            </div>
+			<div class="box fade-in">
+			               <img src="images/car19.png" alt="Car Technology">
+			               <div class="content">
+			                   <span>Dec 14, 2023</span>
+			                   <h3>Emerging Technologies In The Automotive Industry</h3>
+			                   <p>Explore the latest technological advancements that are shaping the future of driving.</p>
+			                   <a href="" class="blog-btn">Read More <i class='bx bx-right-arrow-alt'></i></a>
+			               </div>
+        </div>
+    </section>
+    
+    <section class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <a href="" class="logo2">Car<span>Parts</span></a>
+                <p>Your trusted partner for premium car parts and accessories. Quality, reliability, and customer satisfaction guaranteed.</p>
+                <div class="social">
+                    <a href=""><i class='bx bxl-instagram'></i></a>
+                    <a href=""><i class='bx bxl-facebook'></i></a>
+                    <a href=""><i class='bx bxl-youtube'></i></a>
+                    <a href=""><i class='bx bxl-twitter'></i></a>
+                </div>
+            </div>
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#cars">Cars</a>
+                <a href="#about">About</a>
+                <a href="#parts">Parts</a>
+                <a href="#blog">Blog</a>
+            </div>
+            <div class="footer-box">
+                <h3>Contact Us</h3>
+                <a href="tel:+911234567890"><i class='bx bx-phone'></i> +91 1234567890</a>
+                <a href="mailto:carparts@gmail.com"><i class='bx bx-envelope'></i> carparts@gmail.com</a>
+                <a href=""><i class='bx bx-map'></i> 123 Auto Street, City, State 12345</a>
+            </div>
+            <div class="footer-box">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates and exclusive offers</p>
+                <div class="search-box" style="margin-top: 15px;">
+                    <input type="email" placeholder="Your email address">
+                    <button class="btn" style="margin-top: 10px; width: 100%;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="copyright">
+        <p>&#169; 2023 CarParts. All Rights Reserved. Created By Krushnakanth</p>
+    </div>
+    
+    <script>
+        // Check login status and update UI
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('user');
+            const userWelcome = document.getElementById('userWelcome');
+            const loginLink = document.getElementById('loginLink');
+            const registerLink = document.getElementById('registerLink');
+            const logoutLink = document.getElementById('logoutLink');
+
+            if (user) {
+                const userData = JSON.parse(user);
+                // User is logged in
+                userWelcome.textContent = `Welcome, ${userData.name}!`;
+                userWelcome.style.display = 'inline';
+                loginLink.style.display = 'none';
+                registerLink.style.display = 'none';
+                logoutLink.style.display = 'inline';
+            } else {
+                // User is not logged in
+                userWelcome.style.display = 'none';
+                loginLink.style.display = 'inline';
+                registerLink.style.display = 'inline';
+                logoutLink.style.display = 'none';
+            }
+
+            // Logout functionality
+            logoutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            });
+
+            // Add scroll animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = () => {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('active');
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Listen for scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

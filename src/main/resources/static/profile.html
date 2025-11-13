@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Profile - Car Parts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --secondary: #1e293b;
+      --accent: #f59e0b;
+      --light-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --error: #ef4444;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fed7d7 0%, #fed7d7 50%, #f8fafc 50%, #f8fafc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--text-dark);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .subtitle {
+      color: var(--text-light);
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 40px 35px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .card-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .card-title i {
+      color: var(--primary);
+    }
+
+    .card-subtitle {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    .required::after {
+      content: " *";
+      color: var(--primary);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: var(--light-bg);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .form-input:hover {
+      border-color: #cbd5e1;
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      z-index: 2;
+    }
+
+    .input-icon .form-input {
+      padding-left: 48px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #374151;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--secondary);
+      border: 2px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .profile-display {
+      line-height: 1.6;
+    }
+
+    .profile-item {
+      display: flex;
+      justify-content: between;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-label {
+      font-weight: 600;
+      color: var(--secondary);
+      min-width: 120px;
+    }
+
+    .profile-value {
+      color: var(--text-dark);
+      flex: 1;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #d1fae5;
+      color: #065f46;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .status-badge i {
+      font-size: 0.75rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .action-buttons .btn {
+      flex: 1;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .back-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .back-link a:hover {
+      color: var(--primary-dark);
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      background: var(--success);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast i {
+      font-size: 1.2rem;
+    }
+
+    .avatar-section {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      border: 4px solid white;
+      box-shadow: var(--shadow);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        max-width: 100%;
+      }
+      
+      .card {
+        padding: 30px 25px;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .toast {
+        right: 20px;
+        left: 20px;
+        transform: translateY(-100px);
+      }
+      
+      .toast.show {
+        transform: translateY(0);
+      }
+    }
+
+    /* Loading state */
+    .btn.loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .btn.loading i {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">Car<span>Parts</span></div>
+      <div class="subtitle">Manage Your Profile</div>
+    </div>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i>
+      <span>Profile saved successfully!</span>
+    </div>
+
+    <!-- Profile Creation Form -->
+    <div id="profileForm" class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <i class="fas fa-user-plus"></i>
+          Create Profile
+        </div>
+        <div class="card-subtitle">Fill in your details to create your profile</div>
+      </div>
+
+      <form id="userForm">
+        <div class="form-group">
+          <label for="username" class="form-label required">Username</label>
+          <div class="input-icon">
+            <i class="fas fa-user"></i>
+            <input type="text" id="username" class="form-input" placeholder="Enter your username" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label required">Password</label>
+          <div class="input-icon">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" class="form-input" placeholder="Create a password" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName" class="form-label required">First Name</label>
+            <input type="text" id="firstName" class="form-input" placeholder="First name" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName" class="form-label">Last Name</label>
+            <input type="text" id="lastName" class="form-input" placeholder="Last name" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <div class="input-icon">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="email" class="form-input" placeholder="your.email@example.com" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone Number</label>
+          <div class="input-icon">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 123-4567" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gender" class="form-label">Gender</label>
+            <select id="gender" class="form-input">
+              <option value="">Select Gender</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="O">Other</option>
+              <option value="N">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dob" class="form-label">Date of Birth</label>
+            <input type="date" id="dob" class="form-input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address" class="form-label">Address</label>
+          <div class="input-icon">
+            <i class="fas fa-home"></i>
+            <textarea id="address" class="form-input" placeholder="Enter your full address" rows="3"></textarea>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="createProfile()">
+          <i class="fas fa-save"></i>
+          Save Profile
+        </button>
+      </form>
+    </div>
+
+    <!-- Profile Display Card -->
+    <div id="profileDisplay" class="card" style="display: none;">
+      <div class="avatar-section">
+        <div class="avatar" id="avatarInitials">JD</div>
+        <h3 class="card-title" id="displayName">John Doe</h3>
+        <div class="status-badge">
+          <i class="fas fa-check-circle"></i>
+          Active Profile
+        </div>
+      </div>
+
+      <div class="profile-display">
+        <div class="profile-item">
+          <span class="profile-label">Username:</span>
+          <span class="profile-value" id="d_username">johndoe</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Full Name:</span>
+          <span class="profile-value" id="d_fullname">John Doe</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Email:</span>
+          <span class="profile-value" id="d_email">john.doe@example.com</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Phone:</span>
+          <span class="profile-value" id="d_phone">+1 (555) 123-4567</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Gender:</span>
+          <span class="profile-value" id="d_gender">Male</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Date of Birth:</span>
+          <span class="profile-value" id="d_dob">January 15, 1990</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-label">Address:</span>
+          <span class="profile-value" id="d_address">123 Main St, City, State 12345</span>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn btn-outline" onclick="editProfile()">
+          <i class="fas fa-edit"></i>
+          Edit Profile
+        </button>
+        <button class="btn btn-secondary" onclick="downloadProfile()">
+          <i class="fas fa-download"></i>
+          Export
+        </button>
+      </div>
+    </div>
+
+    <div class="back-link">
+      <a href="./index.html">
+        <i class="fas fa-arrow-left"></i>
+        Back to Dashboard
+      </a>
+    </div>
+  </div>
+
+  <script>
+    window.onload = function () {
+      const currentUser = sessionStorage.getItem("currentUser");
+      const savedProfile = localStorage.getItem("userProfile");
+
+      if (savedProfile) {
+        const profile = JSON.parse(savedProfile);
+        if (currentUser && profile.username === currentUser) {
+          displayProfile(profile);
+          toggleView(true);
+        } else {
+          toggleView(false);
+        }
+      } else {
+        toggleView(false);
+      }
+    };
+
+    function createProfile() {
+      const btn = event.target;
+      const originalText = btn.innerHTML;
+      
+      // Show loading state
+      btn.classList.add('loading');
+      btn.innerHTML = '<i class="fas fa-spinner"></i> Saving...';
+
+      setTimeout(() => {
+        const profile = {
+          username: getVal("username"),
+          firstName: getVal("firstName"),
+          lastName: getVal("lastName"),
+          email: getVal("email"),
+          phone: getVal("phone"),
+          gender: getVal("gender"),
+          dob: getVal("dob"),
+          address: getVal("address")
+        };
+
+        if (!profile.username || !profile.firstName || !getVal("password")) {
+          alert("Please fill in all required fields.");
+          btn.classList.remove('loading');
+          btn.innerHTML = originalText;
+          return;
+        }
+
+        localStorage.setItem("userProfile", JSON.stringify(profile));
+        sessionStorage.setItem("currentUser", profile.username);
+        displayProfile(profile);
+        toggleView(true);
+        showToast("Profile saved successfully!");
+        
+        // Reset button
+        btn.classList.remove('loading');
+        btn.innerHTML = originalText;
+      }, 1000);
+    }
+
+    function displayProfile(profile) {
+      setText("d_username", profile.username);
+      const fullName = profile.firstName + " " + (profile.lastName || "");
+      setText("d_fullname", fullName);
+      setText("d_email", profile.email || "Not provided");
+      setText("d_phone", profile.phone || "Not provided");
+      setText("d_gender", getGenderText(profile.gender));
+      setText("d_dob", formatDate(profile.dob));
+      setText("d_address", profile.address || "Not provided");
+      
+      // Update avatar
+      const avatar = document.getElementById("avatarInitials");
+      const initials = (profile.firstName.charAt(0) + (profile.lastName?.charAt(0) || '')).toUpperCase();
+      avatar.textContent = initials;
+      
+      // Update display name
+      document.getElementById("displayName").textContent = fullName;
+    }
+
+    function getGenderText(gender) {
+      const genders = {
+        'M': 'Male',
+        'F': 'Female', 
+        'O': 'Other',
+        'N': 'Prefer not to say'
+      };
+      return genders[gender] || 'Not specified';
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return 'Not specified';
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+    }
+
+    function editProfile() {
+      const profile = JSON.parse(localStorage.getItem("userProfile"));
+      setVal("username", profile.username);
+      setVal("firstName", profile.firstName);
+      setVal("lastName", profile.lastName || "");
+      setVal("email", profile.email || "");
+      setVal("phone", profile.phone || "");
+      setVal("gender", profile.gender || "");
+      setVal("dob", profile.dob || "");
+      setVal("address", profile.address || "");
+      toggleView(false);
+    }
+
+    function downloadProfile() {
+      const profile = JSON.parse(localStorage.getItem("userProfile"));
+      const data = JSON.stringify(profile, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `profile-${profile.username}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      showToast("Profile exported successfully!");
+    }
+
+    function toggleView(showDisplay) {
+      document.getElementById("profileForm").style.display = showDisplay ? "none" : "block";
+      document.getElementById("profileDisplay").style.display = showDisplay ? "block" : "none";
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.querySelector('span').textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function getVal(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function setVal(id, val) {
+      document.getElementById(id).value = val;
+    }
+
+    function setText(id, val) {
+      document.getElementById(id).textContent = val;
+    }
+
+    // Add input validation
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = document.querySelectorAll('.form-input');
+      inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          if (this.value.trim() !== '' && this.checkValidity()) {
+            this.style.borderColor = 'var(--success)';
+          } else if (this.hasAttribute('required') && this.value.trim() === '') {
+            this.style.borderColor = 'var(--error)';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

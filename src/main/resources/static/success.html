@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Success - Car Parts</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --secondary: #1e293b;
+      --accent: #f59e0b;
+      --light: #f8fafc;
+      --success: #10b981;
+      --success-light: #d1fae5;
+      --gray: #64748b;
+      --dark: #0f172a;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fed7d7 0%, #fed7d7 50%, #f8fafc 50%, #f8fafc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--dark);
+    }
+
+    .success-container {
+      max-width: 500px;
+      width: 100%;
+      background: white;
+      padding: 50px 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .success-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--success), var(--accent));
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--success-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      animation: scaleIn 0.5s ease-out 0.3s both;
+    }
+
+    .success-icon i {
+      font-size: 2.5rem;
+      color: var(--success);
+    }
+
+    h1 {
+      color: var(--success);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      color: var(--gray);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .order-details {
+      background: #f8fafc;
+      border-radius: var(--radius);
+      padding: 25px;
+      margin: 30px 0;
+      text-align: left;
+      border-left: 4px solid var(--success);
+    }
+
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .detail-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .detail-value {
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #374151;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+    }
+
+    .btn-outline:hover {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .tracking-info {
+      margin-top: 25px;
+      padding: 15px;
+      background: #f0f9ff;
+      border-radius: var(--radius);
+      border: 1px solid #bae6fd;
+    }
+
+    .tracking-info p {
+      margin-bottom: 10px;
+      color: #0369a1;
+      font-weight: 500;
+    }
+
+    .tracking-number {
+      font-family: monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: inline-block;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .success-container {
+        padding: 40px 25px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .order-details {
+        padding: 20px;
+      }
+    }
+
+    /* Confetti animation */
+    .confetti {
+      animation: confettiFall 3s ease-in forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="success-container">
+    <a href="index.html" class="logo">Car<span>Parts</span></a>
+    
+    <div class="success-icon">
+      <i class='bx bx-check-circle'></i>
+    </div>
+    
+    <h1>Order Confirmed!</h1>
+    
+    <p class="subtitle">Thank you for your purchase. Your order has been successfully placed and is being processed.</p>
+    
+    <div class="order-details">
+      <div class="detail-item">
+        <span class="detail-label">Order Number:</span>
+        <span class="detail-value">CP-<span id="orderNumber">58392</span></span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Order Date:</span>
+        <span class="detail-value" id="orderDate">Loading...</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Estimated Delivery:</span>
+        <span class="detail-value" id="deliveryDate">Loading...</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Payment Status:</span>
+        <span class="detail-value" style="color: var(--success);">Completed</span>
+      </div>
+    </div>
+
+    <div class="tracking-info">
+      <p>You can track your order using this tracking number:</p>
+      <div class="tracking-number">TRK-<span id="trackingNumber">9845763210</span></div>
+    </div>
+    
+    <div class="action-buttons">
+      <a href="index.html" class="btn btn-primary">
+        <i class='bx bx-home'></i>
+        Back to Home
+      </a>
+      <a href="order.html" class="btn btn-secondary">
+        <i class='bx bx-cart'></i>
+        Place Another Order
+      </a>
+    </div>
+    
+    <p style="margin-top: 25px; color: var(--gray); font-size: 0.9rem;">
+      You will receive an order confirmation email shortly.
+    </p>
+  </div>
+
+  <script>
+    // Set current date and delivery date
+    document.addEventListener('DOMContentLoaded', function() {
+      const now = new Date();
+      const deliveryDate = new Date();
+      deliveryDate.setDate(now.getDate() + 3); // 3 days from now
+      
+      // Format dates
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('orderDate').textContent = now.toLocaleDateString('en-US', options);
+      document.getElementById('deliveryDate').textContent = deliveryDate.toLocaleDateString('en-US', options);
+      
+      // Generate random order and tracking numbers
+      document.getElementById('orderNumber').textContent = Math.floor(10000 + Math.random() * 90000);
+      document.getElementById('trackingNumber').textContent = Math.floor(1000000000 + Math.random() * 9000000000);
+      
+      // Create confetti effect
+      createConfetti();
+    });
+
+    function createConfetti() {
+      const colors = ['#dc2626', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
+      const container = document.querySelector('.success-container');
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.width = (Math.random() * 10 + 5) + 'px';
+        confetti.style.height = confetti.style.width;
+        confetti.style.animationDelay = (Math.random() * 2) + 's';
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        
+        container.appendChild(confetti);
+        
+        // Remove confetti after animation completes
+        setTimeout(() => {
+          confetti.remove();
+        }, 5000);
+      }
+    }
+
+    // Add some interactive elements
+    document.querySelectorAll('.btn').forEach(button => {
+      button.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-2px)';
+      });
+      
+      button.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>

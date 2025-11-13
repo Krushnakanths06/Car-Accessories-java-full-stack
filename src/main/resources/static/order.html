@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Your Order - Car Parts</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --secondary: #1e293b;
+      --accent: #f59e0b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --dark: #0f172a;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fed7d7 0%, #fed7d7 50%, #f8fafc 50%, #f8fafc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--dark);
+    }
+
+    .order-container {
+      max-width: 500px;
+      width: 100%;
+      background: white;
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .order-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 1.8rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    .required::after {
+      content: " *";
+      color: var(--primary);
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+      z-index: 2;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 16px 14px 45px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: var(--light);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .input-icon input, .input-icon textarea, .input-icon select {
+      padding-left: 45px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 16px;
+    }
+
+    .price-display {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .price-total {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      border-top: 1px solid #cbd5e1;
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .success {
+      background-color: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .error {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .loading {
+      background-color: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .info {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      margin-top: 10px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .back-link a:hover {
+      color: var(--primary-dark);
+      gap: 8px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-spinner {
+      animation: spin 1s linear infinite;
+    }
+
+    @media (max-width: 576px) {
+      .order-container {
+        padding: 30px 25px;
+      }
+      
+      h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* Part price mapping */
+    .part-prices {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="order-container">
+    <div class="header">
+      <div class="logo">Car<span>Parts</span></div>
+      <h2>Place Your Order</h2>
+      <div class="subtitle">Complete your purchase with our premium car parts</div>
+    </div>
+    
+    <!-- Message display area -->
+    <div id="message" class="message"></div>
+    
+    <form id="orderForm">
+      <!-- Name Field -->
+      <div class="form-group">
+        <label for="name" class="required">Full Name</label>
+        <div class="input-icon">
+          <i class='bx bx-user'></i>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+      </div>
+
+      <!-- Address Field -->
+      <div class="form-group">
+        <label for="address" class="required">Delivery Address</label>
+        <div class="input-icon">
+          <i class='bx bx-map'></i>
+          <textarea id="address" name="address" placeholder="Enter complete delivery address" required rows="4"></textarea>
+        </div>
+      </div>
+
+      <!-- Part Name Field -->
+      <div class="form-group">
+        <label for="partname" class="required">Part Name</label>
+        <div class="input-icon">
+          <i class='bx bx-cog'></i>
+          <select id="partname" name="partname" required>
+            <option value="">Select Car Part</option>
+            <option value="Grill">Grill - ₹10,060</option>
+            <option value="Brake">Brake System - ₹30,000</option>
+            <option value="Mirror">Side Mirror - ₹6,200</option>
+            <option value="Mat">Car Mat - ₹1,200</option>
+            <option value="Wheels">Alloy Wheels - ₹82,000</option>
+            <option value="Speaker">Premium Speaker - ₹32,000</option>
+            <option value="Headlights">LED Headlights - ₹19,000</option>
+            <option value="Seats">Leather Seats - ₹72,000</option>
+            <option value="Steering">Steering Wheel - ₹90,000</option>
+            <option value="Exhaust">Exhaust System - ₹1,20,000</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quantity Field -->
+      <div class="form-group">
+        <label for="quantity" class="required">Quantity</label>
+        <div class="input-icon">
+          <i class='bx bx-cart'></i>
+          <input type="number" id="quantity" name="quantity" placeholder="Enter quantity" min="1" value="1" required>
+        </div>
+      </div>
+
+      <!-- Price Display -->
+      <div id="priceDisplay" class="price-display">
+        <div class="price-item">
+          <span>Unit Price:</span>
+          <span id="unitPrice">₹0</span>
+        </div>
+        <div class="price-item">
+          <span>Quantity:</span>
+          <span id="displayQuantity">1</span>
+        </div>
+        <div class="price-item price-total">
+          <span>Total Amount:</span>
+          <span id="totalPrice">₹0</span>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">
+        <i class='bx bx-check-circle'></i>
+        Place Order
+      </button>
+      
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </form>
+
+    <div class="back-link">
+      <a href="index.html">
+        <i class='bx bx-arrow-back'></i>
+        Back to Home
+      </a>
+    </div>
+  </div>
+
+  <!-- Hidden part prices for calculation -->
+  <div class="part-prices">
+    <div data-part="Grill" data-price="10060"></div>
+    <div data-part="Brake" data-price="30000"></div>
+    <div data-part="Mirror" data-price="6200"></div>
+    <div data-part="Mat" data-price="1200"></div>
+    <div data-part="Wheels" data-price="82000"></div>
+    <div data-part="Speaker" data-price="32000"></div>
+    <div data-part="Headlights" data-price="19000"></div>
+    <div data-part="Seats" data-price="72000"></div>
+    <div data-part="Steering" data-price="90000"></div>
+    <div data-part="Exhaust" data-price="120000"></div>
+  </div>
+
+  <script>
+    // Part prices mapping
+    const partPrices = {
+      'Grill': 10060,
+      'Brake': 30000,
+      'Mirror': 6200,
+      'Mat': 1200,
+      'Wheels': 82000,
+      'Speaker': 32000,
+      'Headlights': 19000,
+      'Seats': 72000,
+      'Steering': 90000,
+      'Exhaust': 120000
+    };
+
+    // DOM elements
+    const orderForm = document.getElementById('orderForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const messageDiv = document.getElementById('message');
+    const partSelect = document.getElementById('partname');
+    const quantityInput = document.getElementById('quantity');
+    const priceDisplay = document.getElementById('priceDisplay');
+    const unitPriceEl = document.getElementById('unitPrice');
+    const displayQuantityEl = document.getElementById('displayQuantity');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+
+    // Calculate and display price
+    function calculatePrice() {
+      const selectedPart = partSelect.value;
+      const quantity = parseInt(quantityInput.value) || 1;
+      
+      if (selectedPart && partPrices[selectedPart]) {
+        const unitPrice = partPrices[selectedPart];
+        const totalPrice = unitPrice * quantity;
+        
+        unitPriceEl.textContent = `₹${unitPrice.toLocaleString('en-IN')}`;
+        displayQuantityEl.textContent = quantity;
+        totalPriceEl.textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+        priceDisplay.style.display = 'block';
+      } else {
+        priceDisplay.style.display = 'none';
+      }
+    }
+
+    // Event listeners for price calculation
+    partSelect.addEventListener('change', calculatePrice);
+    quantityInput.addEventListener('input', calculatePrice);
+
+    // Form submission
+    orderForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      // Get form elements
+      const originalBtnText = submitBtn.innerHTML;
+      
+      // Show loading state
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="bx bx-loader-alt loading-spinner"></i> Processing Order...';
+      messageDiv.textContent = "Processing your order...";
+      messageDiv.className = "message loading";
+      messageDiv.style.display = 'block';
+      progressBar.style.display = 'block';
+      
+      // Simulate progress
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 5;
+        progressFill.style.width = `${progress}%`;
+        if (progress >= 90) clearInterval(progressInterval);
+      }, 100);
+
+      // Prepare order data
+      const orderData = {
+        name: document.getElementById('name').value,
+        address: document.getElementById('address').value,
+        quantity: parseInt(document.getElementById('quantity').value),
+        partname: document.getElementById('partname').value
+      };
+
+      console.log('Sending order data:', orderData);
+
+      try {
+        const backendURL = 'http://localhost:1230/api/orders';
+        
+        const response = await fetch(backendURL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(orderData)
+        });
+
+        console.log('Response status:', response.status);
+        
+        // Complete progress bar
+        clearInterval(progressInterval);
+        progressFill.style.width = '100%';
+        
+        if (response.ok) {
+          const result = await response.text();
+          console.log('Order created successfully:', result);
+          
+          messageDiv.innerHTML = '<i class="bx bx-check-circle"></i> Order placed successfully!';
+          messageDiv.className = 'message success';
+          messageDiv.style.display = 'block';
+          
+          // Clear form
+          orderForm.reset();
+          priceDisplay.style.display = 'none';
+          
+          // Redirect to success page after 2 seconds
+          setTimeout(() => {
+            window.location.href = 'success.html';
+          }, 2000);
+          
+        } else {
+          let errorMessage = 'Failed to place order';
+          try {
+            errorMessage = await response.text();
+          } catch (parseError) {
+            errorMessage = `Server error: ${response.status}`;
+          }
+          
+          messageDiv.innerHTML = `<i class="bx bx-error-circle"></i> Error: ${errorMessage}`;
+          messageDiv.className = 'message error';
+          messageDiv.style.display = 'block';
+        }
+      } catch (error) {
+        console.error('Network error:', error);
+        
+        // Complete progress bar
+        clearInterval(progressInterval);
+        progressFill.style.width = '100%';
+        
+        // More specific error messages
+        if (error.message.includes('Failed to fetch')) {
+          messageDiv.innerHTML = '<i class="bx bx-wifi-off"></i> Cannot connect to server. Make sure:<br>1. Spring Boot is running on port 1230<br>2. Backend URL: http://localhost:1230';
+        } else if (error.message.includes('NetworkError')) {
+          messageDiv.innerHTML = '<i class="bx bx-wifi-off"></i> Network issue. Check your internet connection.';
+        } else {
+          messageDiv.innerHTML = `<i class="bx bx-error-circle"></i> Error: ${error.message}`;
+        }
+        messageDiv.className = 'message error';
+        messageDiv.style.display = 'block';
+      } finally {
+        // Reset button state
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+        
+        // Hide progress bar after a delay
+        setTimeout(() => {
+          progressBar.style.display = 'none';
+          progressFill.style.width = '0%';
+        }, 2000);
+      }
+    });
+
+    // Test backend connection on page load
+    window.addEventListener('load', async function() {
+      try {
+        const response = await fetch('http://localhost:1230/api/orders');
+        console.log('Backend connection test:', response.status);
+        if (response.ok) {
+          console.log('✅ Backend is connected on port 1230');
+        }
+      } catch (error) {
+        console.warn('❌ Backend not reachable on port 1230:', error.message);
+        messageDiv.textContent = 'Note: Backend not detected. Make sure Spring Boot is running on port 1230.';
+        messageDiv.className = 'message info';
+        messageDiv.style.display = 'block';
+      }
+    });
+
+    // Input validation with visual feedback
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = document.querySelectorAll('input, textarea, select');
+      inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          if (this.value.trim() !== '' && this.checkValidity()) {
+            this.style.borderColor = '#10b981';
+          } else if (this.hasAttribute('required') && this.value.trim() === '') {
+            this.style.borderColor = '#ef4444';
+          }
+        });
+        
+        input.addEventListener('input', function() {
+          this.style.borderColor = '#e2e8f0';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
